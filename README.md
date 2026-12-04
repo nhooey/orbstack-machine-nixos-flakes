@@ -2,16 +2,14 @@
 
 One-command provisioning and maintenance of OrbStack Machines with NixOS and Flakes enabled, from a Git repository.
 
-This supplements the missing functionality of OrbStack's machine provisioning, where OrbStack can only provision a
-Machine with NixOS but without Flakes enabled and without the ability to add extra configuration.
+This supplements the missing functionality of OrbStack's machine provisioning, where OrbStack can only provision a Machine with NixOS but without Flakes enabled and without the ability to add extra configuration.
 
 ## Usage
 
 ### Initial Provisioning
 
 1. Clone this repository and cd in to the directory.
-2. Enter the dev shell with `nix develop`, and create the machine with `provision`, which runs
-   `orbstack-machine-nixos-flakes.py`:
+2. Enter the dev shell with `nix develop`, and create the machine with `provision`, which runs `orbstack-machine-nixos-flakes.py`:
    ```bash
    provision create my-machine
    ```
@@ -24,13 +22,10 @@ Machine with NixOS but without Flakes enabled and without the ability to add ext
 
 ### Adding Extra Configuration
 
-To supplement the default Nix configuration in `orbstack-nix-config/flake.nix`, you can specify a single Nix
-configuration with the `--extra-config` command-line option added to either the `create` or `nixos-rebuild` commands of
-`provision` (the `orbstack-machine-nixos-flakes.py` script).
+To supplement the default Nix configuration in `orbstack-nix-config/flake.nix`, you can specify a single Nix configuration with the `--extra-config` command-line option added to either the `create` or `nixos-rebuild` commands of `provision` (the `orbstack-machine-nixos-flakes.py` script).
 
-This Nix configuration file can live in this repository in the `orbstack-nix-config/extra` directory, and will be
-ignored by Git (for convenience, so non-maintainers of this repository can store their Nix configs). But it can also
-live anywhere else, even in its own separate repository.
+This Nix configuration file can live in this repository in the `orbstack-nix-config/extra` directory, and will be ignored by Git (for convenience, so non-maintainers of this repository can store their Nix configs).
+But it can also live anywhere else, even in its own separate repository.
 
 See example configurations in `orbstack-nix-config/extra/examples/`.
 
@@ -58,9 +53,8 @@ You can update the system configuration using:
   sudo NIXOS_HOSTNAME="$(hostname)" NIXOS_USERNAME="$USER" \
     nixos-rebuild switch --flake /etc/nixos#default --impure
   ```
-  The flake reads the hostname and username from these variables on every build, and falls back to `nixos` for
-  both when they're unset. Use `#x86_64` in place of `#default` on an x86_64 machine, and add
-  `NIXOS_EXTRA_CONFIG=/path/to/extra.nix` to keep an extra configuration.
+  The flake reads the hostname and username from these variables on every build, and falls back to `nixos` for both when they're unset.
+  Use `#x86_64` in place of `#default` on an x86_64 machine, and add `NIXOS_EXTRA_CONFIG=/path/to/extra.nix` to keep an extra configuration.
 
 ## Development
 
@@ -73,17 +67,15 @@ The project includes a Nix flake with a complete development environment:
 nix develop
 ```
 
-All Python dependencies (pytest, black, mypy, etc.) are automatically available in the Nix shell, along with the
-two commands its menu lists:
+All Python dependencies (pytest, black, mypy, etc.) are automatically available in the Nix shell, along with the two commands its menu lists:
 
 - `provision`: creates or rebuilds a machine, as in [Usage](#usage).
-- `dev`: the development commands, `test`, `format`, `typecheck`, `python-files` and `cleanup`. `dev --help` lists
-  them, and `dev <command> --help` each one's options.
+- `dev`: the development commands, `test`, `format`, `typecheck`, `python-files` and `cleanup`.
+  `dev --help` lists them, and `dev <command> --help` each one's options.
 
 ### Using pip
 
-If you're not using Nix, install dependencies with pip into a virtual environment of your own (the Nix shell has no
-`pip`):
+If you're not using Nix, install dependencies with pip into a virtual environment of your own (the Nix shell has no `pip`):
 
 ```bash
 # Install development and test dependencies
@@ -116,8 +108,7 @@ dev test --debug
 dev cleanup
 ```
 
-Outside the Nix shell, run `pytest` directly: `pytest tests/unit` for the unit tests, `pytest -m 'not slow'` for the
-fast ones.
+Outside the Nix shell, run `pytest` directly: `pytest tests/unit` for the unit tests, `pytest -m 'not slow'` for the fast ones.
 
 ### Dependencies
 
