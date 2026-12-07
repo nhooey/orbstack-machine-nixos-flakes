@@ -23,6 +23,13 @@
     agent-skill-flake.inputs.devshell.follows = "devshell";
     treefmt-nix.url = "github:numtide/treefmt-nix";
     treefmt-nix.inputs.nixpkgs.follows = "nixpkgs";
+    document-skills = {
+      url = "github:nhooey/document-skills";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        treefmt-nix.follows = "treefmt-nix";
+      };
+    };
   };
 
   outputs =
@@ -36,6 +43,7 @@
       pyproject-build-systems,
       agent-skill-flake,
       treefmt-nix,
+      document-skills,
     }:
     flake-utils.lib.eachDefaultSystem (
       system:
@@ -77,6 +85,10 @@
           projectRootFile = "flake.nix";
           programs.black.enable = true;
           programs.nixfmt.enable = true;
+          settings.formatter.markdown-sentence-per-line = {
+            command = pkgs.lib.getExe document-skills.packages.${system}.markdown-sentence-per-line;
+            includes = [ "*.md" ];
+          };
         };
       in
       {

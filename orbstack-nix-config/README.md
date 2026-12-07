@@ -1,7 +1,6 @@
 # OrbStack NixOS Machine Configuration
 
-This directory contains the NixOS configuration for OrbStack machines provisioned by the
-`orbstack-machine-nixos-flakes.py` tool.
+This directory contains the NixOS configuration for OrbStack machines provisioned by the `orbstack-machine-nixos-flakes.py` tool.
 
 ## Structure
 
@@ -78,8 +77,7 @@ provision create my-machine \
 
 ### Custom User Configuration
 
-Write your custom settings in a Nix file of your own, for example `extra/extra.nix` (Git ignores it) or a file in
-another repository:
+Write your custom settings in a Nix file of your own, for example `extra/extra.nix` (Git ignores it) or a file in another repository:
 
 ```nix
 { config, pkgs, ... }:
@@ -92,8 +90,8 @@ another repository:
 }
 ```
 
-Pass it with `--extra-config`. The provisioning script copies it to the machine and sets `NIXOS_EXTRA_CONFIG`, which
-the flake imports:
+Pass it with `--extra-config`.
+The provisioning script copies it to the machine and sets `NIXOS_EXTRA_CONFIG`, which the flake imports:
 
 ```bash
 provision nixos-rebuild my-machine --extra-config orbstack-nix-config/extra/extra.nix

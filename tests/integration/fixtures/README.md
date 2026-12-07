@@ -4,8 +4,7 @@ This directory contains test fixtures for the OrbStack NixOS provisioning integr
 
 ## Note on Sample Configs
 
-Sample configuration files are dynamically generated in `conftest.py` using pytest's `tmp_path_factory` to ensure test
-isolation and avoid filesystem conflicts.
+Sample configuration files are dynamically generated in `conftest.py` using pytest's `tmp_path_factory` to ensure test isolation and avoid filesystem conflicts.
 
 The following sample configs are created at test runtime:
 

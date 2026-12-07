@@ -1,10 +1,10 @@
 # Tests for OrbStack NixOS Provisioning
 
-- `tests/unit/` tests the provisioning script's pure functions: architecture mapping, the flake attribute for
-  each architecture, `orb list` parsing, path decisions, the bootstrap exports and the command line. They need no
-  OrbStack, and `nix flake check` runs them. Run them alone with `dev test --unit`.
-- `tests/integration/` creates, provisions and deletes real OrbStack Machines. These tests are skipped when `orb`
-  isn't on `PATH`.
+- `tests/unit/` tests the provisioning script's pure functions: architecture mapping, the flake attribute for each architecture, `orb list` parsing, path decisions, the bootstrap exports and the command line.
+  They need no OrbStack, and `nix flake check` runs them.
+  Run them alone with `dev test --unit`.
+- `tests/integration/` creates, provisions and deletes real OrbStack Machines.
+  These tests are skipped when `orb` isn't on `PATH`.
 
 ## Prerequisites
 
@@ -79,8 +79,7 @@ pytest tests/integration/test_machine_creation.py::test_019_create_machine_defau
 dev test --fast  # pytest -m "not slow"
 ```
 
-Every integration test that needs a provisioned machine is marked slow, so this runs the unit tests and
-`test_034`, which needs OrbStack but creates no machine.
+Every integration test that needs a provisioned machine is marked slow, so this runs the unit tests and `test_034`, which needs OrbStack but creates no machine.
 
 ### Run tests in parallel
 
@@ -149,8 +148,7 @@ Tests the architecture a machine runs, and the one its NixOS system (`/run/curre
 - Explicit ARM architecture flags (aarch64, arm64), skipped on an x86_64 host
 - Explicit x86 architecture flags (x86_64, amd64)
 
-The mapping itself, invalid architectures and the flake attribute choice are unit-tested in
-`tests/unit/test_architecture.py`.
+The mapping itself, invalid architectures and the flake attribute choice are unit-tested in `tests/unit/test_architecture.py`.
 
 ### End-to-End Tests (`test_e2e.py`)
 
@@ -227,8 +225,8 @@ Edit `pytest.ini` and increase the `timeout` value.
 
 ## Writing New Tests
 
-Put a decision the script makes into a pure function and test it in `tests/unit/`, with no machine. Write an
-integration test only for behaviour that needs a real machine:
+Put a decision the script makes into a pure function and test it in `tests/unit/`, with no machine.
+Write an integration test only for behaviour that needs a real machine:
 
 1. Import necessary utilities from `tests/integration/utils.py`
 2. Use appropriate fixtures (`test_machine`, `test_machine_created`)
@@ -278,8 +276,8 @@ pip install -e ".[dev,test]"
 
 ### ModuleNotFoundError: No module named 'orbstack_nixos_provision'
 
-This is expected because `orbstack-machine-nixos-flakes.py` has a hyphen in the filename. Tests load it with
-`tests/provision_module.py`:
+This is expected because `orbstack-machine-nixos-flakes.py` has a hyphen in the filename.
+Tests load it with `tests/provision_module.py`:
 
 ```python
 from tests.provision_module import load
