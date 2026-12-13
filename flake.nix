@@ -18,16 +18,31 @@
     # The builder lib for the dev shell's skills, not a skill: its
     # `devshellSkillsHook` runs the `skills-devshell/` sub-flake on
     # `nix develop`, so this flake carries no skill inputs.
-    agent-skill-flake.url = "github:nhooey/agent-skill-flake";
-    agent-skill-flake.inputs.nixpkgs.follows = "nixpkgs";
-    agent-skill-flake.inputs.devshell.follows = "devshell";
+    agent-skill-flake = {
+      url = "github:nhooey/agent-skill-flake";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        systems.follows = "flake-utils/systems";
+        treefmt-nix.follows = "treefmt-nix";
+        devshell.follows = "devshell";
+      };
+    };
     treefmt-nix.url = "github:numtide/treefmt-nix";
     treefmt-nix.inputs.nixpkgs.follows = "nixpkgs";
     document-skills = {
       url = "github:nhooey/document-skills";
       inputs = {
         nixpkgs.follows = "nixpkgs";
+        systems.follows = "flake-utils/systems";
+        flake-parts.follows = "agent-skill-flake/flake-parts";
         treefmt-nix.follows = "treefmt-nix";
+        agent-skills-nix.inputs = {
+          nixpkgs.follows = "nixpkgs";
+          systems.follows = "flake-utils/systems";
+          flake-parts.follows = "agent-skill-flake/flake-parts";
+          treefmt-nix.follows = "treefmt-nix";
+          devshell.follows = "devshell";
+        };
       };
     };
   };
