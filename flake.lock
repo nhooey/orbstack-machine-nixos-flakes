@@ -1,45 +1,11 @@
 {
   "nodes": {
-    "agent-skill-flake": {
-      "inputs": {
-        "devshell": [
-          "devshell"
-        ],
-        "flake-parts": "flake-parts",
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "systems": [
-          "flake-utils",
-          "systems"
-        ],
-        "treefmt-nix": [
-          "treefmt-nix"
-        ]
-      },
-      "locked": {
-        "lastModified": 1794690536,
-        "narHash": "sha256-4C6hRCzmUbHTc8CZP+8xILWkwgAslO5DcH0jhT3fK3w=",
-        "owner": "nhooey",
-        "repo": "agent-skill-flake",
-        "rev": "7db7f34176dbf7c843da0748da629002d5e7d2bd",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nhooey",
-        "repo": "agent-skill-flake",
-        "type": "github"
-      }
-    },
     "agent-skills-nix": {
       "inputs": {
         "devshell": [
           "devshell"
         ],
-        "flake-parts": [
-          "agent-skill-flake",
-          "flake-parts"
-        ],
+        "flake-parts": "flake-parts",
         "nixpkgs": [
           "nixpkgs"
         ],
@@ -88,10 +54,7 @@
     "document-skills": {
       "inputs": {
         "agent-skills-nix": "agent-skills-nix",
-        "flake-parts": [
-          "agent-skill-flake",
-          "flake-parts"
-        ],
+        "flake-parts": "flake-parts_2",
         "nixpkgs": [
           "nixpkgs"
         ],
@@ -121,16 +84,38 @@
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": [
-          "agent-skill-flake",
+          "document-skills",
+          "agent-skills-nix",
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1778716662,
-        "narHash": "sha256-m1Yf0wZ8j1OHjTc2UwHwyQRSnNeSgLJOd7q5Y45hzi4=",
+        "lastModified": 1796169493,
+        "narHash": "sha256-Ljl9I/IJyDOIfWQtXod8f81JnDgc4HoveQrobekrtX4=",
         "owner": "hercules-ci",
         "repo": "flake-parts",
-        "rev": "f7c1a2d347e4c52d5fb8d10cb4d94b5884e546fb",
+        "rev": "63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc",
+        "type": "github"
+      },
+      "original": {
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
+        "type": "github"
+      }
+    },
+    "flake-parts_2": {
+      "inputs": {
+        "nixpkgs-lib": [
+          "document-skills",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796169493,
+        "narHash": "sha256-Ljl9I/IJyDOIfWQtXod8f81JnDgc4HoveQrobekrtX4=",
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
+        "rev": "63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc",
         "type": "github"
       },
       "original": {
@@ -221,7 +206,6 @@
     },
     "root": {
       "inputs": {
-        "agent-skill-flake": "agent-skill-flake",
         "devshell": "devshell",
         "document-skills": "document-skills",
         "flake-utils": "flake-utils",
