@@ -15,18 +15,6 @@
     pyproject-build-systems.inputs.pyproject-nix.follows = "pyproject-nix";
     pyproject-build-systems.inputs.uv2nix.follows = "uv2nix";
     pyproject-build-systems.inputs.nixpkgs.follows = "nixpkgs";
-    # The builder lib for the dev shell's skills, not a skill: its
-    # `devshellSkillsHook` runs the `skills-devshell/` sub-flake on
-    # `nix develop`, so this flake carries no skill inputs.
-    agent-skill-flake = {
-      url = "github:nhooey/agent-skill-flake";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        systems.follows = "flake-utils/systems";
-        treefmt-nix.follows = "treefmt-nix";
-        devshell.follows = "devshell";
-      };
-    };
     treefmt-nix.url = "github:numtide/treefmt-nix";
     treefmt-nix.inputs.nixpkgs.follows = "nixpkgs";
     document-skills = {
@@ -34,12 +22,10 @@
       inputs = {
         nixpkgs.follows = "nixpkgs";
         systems.follows = "flake-utils/systems";
-        flake-parts.follows = "agent-skill-flake/flake-parts";
         treefmt-nix.follows = "treefmt-nix";
         agent-skills-nix.inputs = {
           nixpkgs.follows = "nixpkgs";
           systems.follows = "flake-utils/systems";
-          flake-parts.follows = "agent-skill-flake/flake-parts";
           treefmt-nix.follows = "treefmt-nix";
           devshell.follows = "devshell";
         };
@@ -56,7 +42,6 @@
       pyproject-nix,
       uv2nix,
       pyproject-build-systems,
-      agent-skill-flake,
       treefmt-nix,
       document-skills,
     }:
@@ -89,10 +74,6 @@
 
         # Create virtual environment with all dependencies (including dev and test)
         pythonEnv = pythonSet.mkVirtualEnv "orbstack-machine-nixos-flakes-env" workspace.deps.all;
-
-        # Installs the skills in `skills-devshell/` into `.agents/skills/` on
-        # `nix develop`, and adds the `skills` commands.
-        devshellSkills = agent-skill-flake.lib.devshellSkillsHook { };
 
         # `nix fmt` formats the Python and Nix files; `nix flake check` fails on
         # any file it would change.
@@ -164,7 +145,6 @@
           ];
 
           devshell.startup = {
-            install-skills.text = devshellSkills.startup;
             alias-ls = {
               text = "alias ls='ls --color=always'";
             };
@@ -186,7 +166,7 @@
             };
           };
 
-          commands = devshellSkills.commands ++ [
+          commands = [
             {
               category = "app";
               name = "provision";
