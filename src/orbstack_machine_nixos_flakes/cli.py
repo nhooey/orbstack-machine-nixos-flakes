@@ -1,8 +1,7 @@
-#!/usr/bin/env python3
 """
-OrbStack NixOS Provisioning Script
+OrbStack NixOS Provisioning CLI
 
-This script manages NixOS machines in OrbStack, providing commands to create
+This module manages NixOS machines in OrbStack, providing commands to create
 and rebuild machines using Nix flakes.
 """
 
@@ -10,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import getpass
+import os
 import re
 import shlex
 import subprocess
@@ -29,10 +29,11 @@ FLAKE_DEST_DIR = "/etc/nixos"
 FLAKE_REPO_DIR = "orbstack-nix-config"
 FLAKE_EXTRA_DIR = "extra"
 BOOTSTRAP_SCRIPT_NAME = "bootstrap-nixos.sh"
+BOOTSTRAP_SCRIPT_REL_PATH = Path("scripts") / BOOTSTRAP_SCRIPT_NAME
 EXTRA_CONFIG_FILENAME = "extra-config.nix"
 
 # Script metadata
-SCRIPT_NAME = "orbstack-machine-nixos-flakes.py"
+SCRIPT_NAME = "orbstack-machine-nixos-flakes"
 
 DEFAULT_TIMEOUT = 1200
 
@@ -250,6 +251,14 @@ def copy_local_flake(
     return flake_dest
 
 
+def project_root() -> Path:
+    """Return the root directory containing scripts/ and orbstack-nix-config/."""
+    env_root = os.environ.get("ORBSTACK_MACHINE_NIXOS_FLAKES_ROOT")
+    if env_root:
+        return Path(env_root)
+    return Path(__file__).resolve().parents[2]
+
+
 def get_flake_path(machine_name: str, verbose: bool = False, timeout: int = DEFAULT_TIMEOUT) -> str:
     """Get the flake path by copying local files to the machine.
 
@@ -261,17 +270,18 @@ def get_flake_path(machine_name: str, verbose: bool = False, timeout: int = DEFA
     Returns:
         Path to the flake directory on the machine.
     """
-    # Use flake repository directory
-    return copy_local_flake(machine_name, FLAKE_REPO_DIR, verbose=verbose, timeout=timeout)
+    local_flake_dir = Path(FLAKE_REPO_DIR)
+    flake_repo = str(
+        local_flake_dir if local_flake_dir.exists() else project_root() / FLAKE_REPO_DIR
+    )
+    return copy_local_flake(machine_name, flake_repo, verbose=verbose, timeout=timeout)
 
 
 def copy_bootstrap_script(
     machine_name: str, verbose: bool = False, timeout: int = DEFAULT_TIMEOUT
 ) -> str:
     """Copy the bootstrap script to VM and make it executable. Returns VM script path."""
-    # Get the bootstrap script path (relative to this script)
-    script_dir = Path(__file__).parent
-    bootstrap_script = script_dir / BOOTSTRAP_SCRIPT_NAME
+    bootstrap_script = project_root() / BOOTSTRAP_SCRIPT_REL_PATH
 
     if not bootstrap_script.exists():
         print(f"Error: Bootstrap script not found at {bootstrap_script}", file=sys.stderr)
@@ -382,22 +392,21 @@ def copy_extra_config(
         # Try to suggest similar files if in orbstack-nix-config/extra directory
         extra_dir_path = f"{FLAKE_REPO_DIR}/{FLAKE_EXTRA_DIR}"
         if extra_config.startswith(extra_dir_path):
-            script_dir = Path(__file__).parent
-            nix_extra_config_dir = script_dir / FLAKE_REPO_DIR / FLAKE_EXTRA_DIR
+            root_dir = project_root()
+            nix_extra_config_dir = root_dir / FLAKE_REPO_DIR / FLAKE_EXTRA_DIR
             if nix_extra_config_dir.exists():
                 similar_files = list(nix_extra_config_dir.rglob("*.nix"))
                 if similar_files:
                     print(f"\nAvailable .nix files in {extra_dir_path}/:", file=sys.stderr)
                     for f in similar_files:
-                        rel_path = f.relative_to(script_dir)
+                        rel_path = f.relative_to(root_dir)
                         print(f"  {rel_path}", file=sys.stderr)
         sys.exit(1)
 
     print(f"    Copying extra config to VM: {extra_config_path}")
 
     # Check if the extra config is within orbstack-nix-config/extra/
-    script_dir = Path(__file__).parent
-    orbstack_nix_config_dir = script_dir / FLAKE_REPO_DIR
+    orbstack_nix_config_dir = project_root() / FLAKE_REPO_DIR
 
     rel_to_orbstack = path_within(extra_config_path, orbstack_nix_config_dir / FLAKE_EXTRA_DIR)
 

@@ -9,11 +9,11 @@ This supplements the missing functionality of OrbStack's machine provisioning, w
 ### Initial Provisioning
 
 1. Clone this repository and cd in to the directory.
-2. Enter the dev shell with `nix develop`, and create the machine with `provision`, which runs `orbstack-machine-nixos-flakes.py`:
+2. Enter the dev shell with `nix develop`, and create the machine with `provision`, which runs the `orbstack_machine_nixos_flakes` CLI:
    ```bash
    provision create my-machine
    ```
-   Outside the dev shell, run `./orbstack-machine-nixos-flakes.py` with the same arguments; it needs only Python 3.9+.
+   Outside the dev shell, run `PYTHONPATH=src python3 -m orbstack_machine_nixos_flakes` (or `orbstack-machine-nixos-flakes` after installing the package) with the same arguments; it needs only Python 3.9+.
 
 3. Connect to your machine:
    ```bash
@@ -22,7 +22,7 @@ This supplements the missing functionality of OrbStack's machine provisioning, w
 
 ### Adding Extra Configuration
 
-To supplement the default Nix configuration in `orbstack-nix-config/flake.nix`, you can specify a single Nix configuration with the `--extra-config` command-line option added to either the `create` or `nixos-rebuild` commands of `provision` (the `orbstack-machine-nixos-flakes.py` script).
+To supplement the default Nix configuration in `orbstack-nix-config/flake.nix`, you can specify a single Nix configuration with the `--extra-config` command-line option added to either the `create` or `nixos-rebuild` commands of `provision` (`orbstack-machine-nixos-flakes`).
 
 This Nix configuration file can live in this repository in the `orbstack-nix-config/extra` directory, and will be ignored by Git (for convenience, so non-maintainers of this repository can store their Nix configs).
 But it can also live anywhere else, even in its own separate repository.

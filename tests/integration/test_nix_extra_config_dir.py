@@ -7,10 +7,9 @@ import shutil
 import pytest
 
 from tests.integration.utils import (
-    BOOTSTRAP_SCRIPT_NAME,
+    BOOTSTRAP_SCRIPT_REL_PATH,
     FLAKE_EXTRA_DIR,
     FLAKE_REPO_DIR,
-    PROVISION_SCRIPT_NAME,
     TMP_BASE_DIR,
     create_machine_direct,
     exec_on_machine,
@@ -23,12 +22,13 @@ from tests.integration.utils import (
 def _copy_project_files(project_root, test_project):
     """Copy essential project files to the test project directory."""
     for file in [
-        PROVISION_SCRIPT_NAME,
-        BOOTSTRAP_SCRIPT_NAME,
+        BOOTSTRAP_SCRIPT_REL_PATH,
         "flake.nix",
         "flake.lock",
     ]:
-        shutil.copy(project_root / file, test_project / file)
+        dest = test_project / file
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(project_root / file, dest)
 
     # Copy all required files from the flake repo subdirectory
     (test_project / FLAKE_REPO_DIR).mkdir(parents=True, exist_ok=True)

@@ -13,8 +13,8 @@ from tests import provision_module
 from tests.provision_module import PROJECT_ROOT
 
 # Constants
-PROVISION_SCRIPT_NAME = "orbstack-machine-nixos-flakes.py"
 BOOTSTRAP_SCRIPT_NAME = "bootstrap-nixos.sh"
+BOOTSTRAP_SCRIPT_REL_PATH = f"scripts/{BOOTSTRAP_SCRIPT_NAME}"
 FLAKE_REPO_DIR = "orbstack-nix-config"
 FLAKE_EXTRA_DIR = "extra"
 TMP_BASE_DIR = "/tmp/orbstack-machine-nixos-flakes"
