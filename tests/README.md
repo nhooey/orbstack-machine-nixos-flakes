@@ -30,7 +30,7 @@ tests/
 ├── provision_module.py                  # Loads the provisioning script as a module
 ├── unit/                                # Pure-function tests, no OrbStack
 │   ├── test_architecture.py             # Architecture mapping and flake attributes
-│   ├── test_bootstrap_env.py            # Exports passed to bootstrap-nixos.sh
+│   ├── test_bootstrap_env.py            # Exports passed to scripts/bootstrap-nixos.sh
 │   ├── test_cli.py                      # Argument parsing and defaults
 │   ├── test_orb_list.py                 # Machine states from `orb list`
 │   └── test_paths.py                    # Extra-config paths and directories
@@ -221,7 +221,7 @@ dev cleanup  # from the Nix dev shell; --dry-run lists them
 
 ### Increase timeout for slow environments
 
-Edit `pytest.ini` and increase the `timeout` value.
+Edit `[tool.pytest.ini_options]` in `pyproject.toml` and increase the `timeout` value.
 
 ## Writing New Tests
 
@@ -264,7 +264,8 @@ Install OrbStack from https://orbstack.dev/
 
 ### "Machine did not become ready" timeout
 
-The script waits 60 seconds for a new machine (`max_wait` in `wait_for_machine_ready()` in `orbstack-machine-nixos-flakes.py`). Raise it, or check OrbStack performance
+The CLI waits 60 seconds for a new machine (`max_wait` in `wait_for_machine_ready()` in `src/orbstack_machine_nixos_flakes/cli.py`).
+Raise it, or check OrbStack performance.
 
 ### Import errors
 
@@ -274,10 +275,9 @@ Ensure you're running from the project root and test dependencies are installed:
 pip install -e ".[dev,test]"
 ```
 
-### ModuleNotFoundError: No module named 'orbstack_nixos_provision'
+### ModuleNotFoundError: No module named 'orbstack_machine_nixos_flakes'
 
-This is expected because `orbstack-machine-nixos-flakes.py` has a hyphen in the filename.
-Tests load it with `tests/provision_module.py`:
+Ensure `src/` is on `PYTHONPATH` (configured automatically by `[tool.pytest.ini_options]` in `pyproject.toml`) or load the CLI module with `tests/provision_module.py`:
 
 ```python
 from tests.provision_module import load

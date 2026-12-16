@@ -10,7 +10,7 @@ import pytest
 
 from tests.provision_module import PROJECT_ROOT
 
-SCRIPT = PROJECT_ROOT / "bootstrap-nixos.sh"
+SCRIPT = PROJECT_ROOT / "scripts" / "bootstrap-nixos.sh"
 NAMES = ("FLAKE_REF", "NIXOS_HOSTNAME", "NIXOS_USERNAME", "NIXOS_EXTRA_CONFIG")
 
 

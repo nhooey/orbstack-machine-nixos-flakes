@@ -12,7 +12,7 @@ from tests.provision_module import PROJECT_ROOT
 
 
 def load_dev() -> ModuleType:
-    spec = importlib.util.spec_from_file_location("dev_tool", PROJECT_ROOT / "tools" / "dev.py")
+    spec = importlib.util.spec_from_file_location("dev_tool", PROJECT_ROOT / "scripts" / "dev.py")
     assert spec is not None and spec.loader is not None
     module = importlib.util.module_from_spec(spec)
     sys.modules["dev_tool"] = module
@@ -140,8 +140,11 @@ def test_format_argv():
 
 
 def test_python_files():
-    listing = "README.md\ntools/dev.py\nflake.nix\norbstack-machine-nixos-flakes.py\nnotes.pyc\n"
-    assert dev.python_files(listing) == ["tools/dev.py", "orbstack-machine-nixos-flakes.py"]
+    listing = "README.md\nscripts/dev.py\nflake.nix\nsrc/orbstack_machine_nixos_flakes/cli.py\nnotes.pyc\n"
+    assert dev.python_files(listing) == [
+        "scripts/dev.py",
+        "src/orbstack_machine_nixos_flakes/cli.py",
+    ]
     assert dev.python_files("") == []
 
 

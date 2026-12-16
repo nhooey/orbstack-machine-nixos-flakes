@@ -1,6 +1,6 @@
 # OrbStack NixOS Machine Configuration
 
-This directory contains the NixOS configuration for OrbStack machines provisioned by the `orbstack-machine-nixos-flakes.py` tool.
+This directory contains the NixOS configuration for OrbStack machines provisioned by the `orbstack-machine-nixos-flakes` CLI.
 
 ## Structure
 
