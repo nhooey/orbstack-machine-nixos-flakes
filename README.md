@@ -1,5 +1,8 @@
 # OrbStack Machine NixOS Flakes provisioning
 
+> **Deprecated and archived:** OrbStack `>= 2.3.0` natively supports provisioning NixOS machines from a `configuration.nix` or flake via `orbctl create nixos --config PATH[#ATTR]` (importing `/etc/nixos/orbstack-defaults.nix`).
+> This repository is superseded by that native support and is being archived.
+
 One-command provisioning and maintenance of OrbStack Machines with NixOS and Flakes enabled, from a Git repository.
 
 This supplements the missing functionality of OrbStack's machine provisioning, where OrbStack can only provision a Machine with NixOS but without Flakes enabled and without the ability to add extra configuration.
